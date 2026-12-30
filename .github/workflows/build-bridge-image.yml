@@ -25,3 +25,17 @@ jobs:
           tags: |
             ghcr.io/seo-ai-infrastructure/aio-serp-bridge:latest
             ghcr.io/seo-ai-infrastructure/aio-serp-bridge:${{ github.sha }}
+
+      - name: Try to make the GHCR package public
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -o /tmp/vis.json -w 'visibility_api:%{http_code}\n' -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/user/packages/container/aio-serp-bridge/visibility \
+            -d '{"visibility":"public"}' || true
+          head -c 300 /tmp/vis.json; echo
+      - name: Check anonymous pull
+        run: |
+          TOK=$(curl -s "https://ghcr.io/token?scope=repository:seo-ai-infrastructure/aio-serp-bridge:pull" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("token",""))')
+          curl -s -o /dev/null -w 'anon_manifest:%{http_code}\n' -H "Authorization: Bearer $TOK" -H 'Accept: application/vnd.oci.image.index.v1+json' https://ghcr.io/v2/seo-ai-infrastructure/aio-serp-bridge/manifests/latest
