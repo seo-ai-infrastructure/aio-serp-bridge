@@ -1,0 +1,21 @@
+{
+  "name": "@aio/serp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --import tsx src/index.ts"
+  },
+  "dependencies": {
+    "@aio/shared": "file:../../packages/shared",
+    "@hono/node-server": "^1.14.1",
+    "cloakbrowser": "^0.6.0",
+    "hono": "^4.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
