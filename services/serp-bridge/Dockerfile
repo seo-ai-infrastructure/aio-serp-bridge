@@ -38,6 +38,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb \
   && rm -rf /var/lib/apt/lists/*
 
+COPY tsconfig.base.json /app/tsconfig.base.json
+
 WORKDIR /app/packages/shared
 COPY packages/shared ./
 RUN npm install && npm run build
